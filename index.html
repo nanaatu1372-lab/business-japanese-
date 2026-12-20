@@ -1896,6 +1896,7 @@ const date = new Date(startDate);
 date.setDate(startDate.getDate() + w*7 + d);
 const dateStr = localDateStr(date);
 if(date.getDate() === 1 || (w===0 && d===0)) {
+if(monthLabels.length && monthLabels[monthLabels.length-1].week===w) monthLabels.pop(); // 同じ列に2つの月が重ならないように
 monthLabels.push({week:w, label:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'][date.getMonth()]});
 lastMonth = date.getMonth();
 }
