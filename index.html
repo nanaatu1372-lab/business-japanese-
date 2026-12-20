@@ -227,6 +227,14 @@ body{background:white}.lesson-pane,.pane,.section-group{display:block!important}
 .vocab-card,.expr-card,.dialogue-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:8px}
 .cards-grid,.expr-grid{grid-template-columns:repeat(2,1fr);gap:8px}
 }
+/* 表示する言語の切り替え */
+.lang-picker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:10px 12px;background:#f8fdff;border-bottom:1px solid #e0f2fe;font-size:0.8rem;color:#475569}
+.lang-picker button{border:1.5px solid #bae6fd;background:white;color:#0369a1;border-radius:999px;padding:5px 12px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+.lang-picker button.active{background:#0891b2;border-color:#0891b2;color:white}
+body.show-en .lang-row.lang-zh,body.show-en .lang-row.lang-ko,body.show-en .lang-row.lang-vi,body.show-en .trans-row.r-zh,body.show-en .trans-row.r-ko,body.show-en .trans-row.r-vi{display:none!important}
+body.show-zh .lang-row.lang-en,body.show-zh .lang-row.lang-ko,body.show-zh .lang-row.lang-vi,body.show-zh .trans-row.r-en,body.show-zh .trans-row.r-ko,body.show-zh .trans-row.r-vi{display:none!important}
+body.show-ko .lang-row.lang-en,body.show-ko .lang-row.lang-zh,body.show-ko .lang-row.lang-vi,body.show-ko .trans-row.r-en,body.show-ko .trans-row.r-zh,body.show-ko .trans-row.r-vi{display:none!important}
+body.show-vi .lang-row.lang-en,body.show-vi .lang-row.lang-zh,body.show-vi .lang-row.lang-ko,body.show-vi .trans-row.r-en,body.show-vi .trans-row.r-zh,body.show-vi .trans-row.r-ko{display:none!important}
 </style>
 </head>
 <body>
@@ -345,7 +353,8 @@ body{background:white}.lesson-pane,.pane,.section-group{display:block!important}
 var V=[{"id": "fL-UeyJ_Ja8", "t": "2026-11-13T12:30:00Z", "c": "jlpt", "ja": "N5漢字クイズ", "en": "Can you read these 5 kanji?"}, {"id": "8oztnpQ6kXk", "t": "2026-11-14T12:30:00Z", "c": "jlpt", "ja": "助詞クイズ", "en": "Which particle fits?"}, {"id": "xaCzzjzKBJI", "t": "2026-11-15T12:30:00Z", "c": "jlpt", "ja": "N4漢字チャレンジ", "en": "JLPT N4 kanji challenge"}, {"id": "xCvBgYeJm2w", "t": "2026-11-16T12:30:00Z", "c": "life", "ja": "コンビニの日本語", "en": "Japanese at the konbini"}, {"id": "PeQZhov9Kcw", "t": "2026-11-17T11:00:00Z", "c": "kaigo", "ja": "介護の声かけ", "en": "Care work: what do you say first?"}, {"id": "be-puiMU64E", "t": "2026-11-17T12:30:00Z", "c": "jlpt", "ja": "N3文法クイズ", "en": "JLPT N3 grammar quiz"}, {"id": "UrPVmS1ZFuo", "t": "2026-11-18T12:30:00Z", "c": "culture", "ja": "縁起のいい数字", "en": "Lucky & unlucky numbers"}, {"id": "VY3xtj2YenY", "t": "2026-11-19T12:30:00Z", "c": "jlpt", "ja": "N2語彙クイズ", "en": "JLPT N2 vocabulary"}, {"id": "JDyAE-fru4M", "t": "2026-11-20T11:00:00Z", "c": "kaigo", "ja": "片麻痺の着替え", "en": "Care work: dressing help"}, {"id": "7ZoAKdtvjzc", "t": "2026-11-20T12:30:00Z", "c": "culture", "ja": "英語にできない日本語①", "en": "Words with no English twin"}, {"id": "eAVeRNgz5v0", "t": "2026-11-21T12:30:00Z", "c": "culture", "ja": "日本の食べ物クイズ", "en": "Japanese food quiz"}, {"id": "UNZiHi5am30", "t": "2026-11-22T12:30:00Z", "c": "culture", "ja": "日本のマナー", "en": "Japanese manners quiz"}, {"id": "9rYKH6H9f6M", "t": "2026-11-23T12:30:00Z", "c": "life", "ja": "病院の日本語", "en": "Japanese at the clinic"}, {"id": "oge2YtgI198", "t": "2026-11-24T11:00:00Z", "c": "kaigo", "ja": "介護の漢字", "en": "Care work kanji"}, {"id": "fHQQC-PAgH0", "t": "2026-11-24T12:30:00Z", "c": "culture", "ja": "英語にできない日本語②", "en": "Daily words with no English twin"}, {"id": "fzUmaaFT5oc", "t": "2026-11-25T12:30:00Z", "c": "culture", "ja": "むかしばなしクイズ", "en": "Japanese folk tales quiz"}, {"id": "yknscOCseHg", "t": "2026-11-26T12:30:00Z", "c": "jlpt", "ja": "N4の1分クイズ", "en": "JLPT N4 in 1 minute"}, {"id": "UO4k9iXVo-4", "t": "2026-11-27T11:00:00Z", "c": "kaigo", "ja": "「家に帰りたい」と言われたら", "en": "Care work: 'I want to go home'"}, {"id": "S8jW3SnbPKs", "t": "2026-12-05T12:30:00Z", "c": "jlpt", "ja": "N5漢字クイズ②", "en": "Can you read these 5 N5 kanji?"}, {"id": "gbh0miKRhuo", "t": "2026-12-06T12:30:00Z", "c": "life", "ja": "レストランの日本語", "en": "Japanese at a restaurant"}, {"id": "ZkvI7kE4WVM", "t": "2026-12-07T12:30:00Z", "c": "jlpt", "ja": "N4漢字クイズ②", "en": "Can you read these 5 N4 kanji?"}, {"id": "4bO4eB926h4", "t": "2026-12-08T12:30:00Z", "c": "life", "ja": "駅の日本語", "en": "Japanese at the train station"}, {"id": "QLhqgPG_czc", "t": "2026-12-09T12:30:00Z", "c": "jlpt", "ja": "N3語彙クイズ", "en": "JLPT N3 vocabulary"}, {"id": "fRnQ62L3uoE", "t": "2026-12-10T12:30:00Z", "c": "culture", "ja": "日本のジェスチャー", "en": "What do these gestures mean?"}, {"id": "5eSLgLsyj6g", "t": "2026-12-11T12:30:00Z", "c": "jlpt", "ja": "N5動詞クイズ", "en": "Do you know these N5 verbs?"}];
 var CATS=["culture", "jlpt", "kaigo", "life"];
 var now=Date.now(),g=document.getElementById('nm-shorts-grid');if(!g)return;
-var list=V.filter(function(v){return CATS.indexOf(v.c)>=0&&Date.parse(v.t)<=now}).sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t)}).slice(0,6);
+var HIDE=['5eSLgLsyj6g']; // 再生できない動画（直したらここから消す）
+var list=V.filter(function(v){return CATS.indexOf(v.c)>=0&&Date.parse(v.t)<=now&&HIDE.indexOf(v.id)<0}).sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t)}).slice(0,6);
 if(!list.length){document.getElementById('nm-shorts').style.display='none';return}
 var col={jlpt:'#0369a1',culture:'#b45309',life:'#047857',kaigo:'#7c3aed'};
 list.forEach(function(v){
@@ -399,13 +408,13 @@ list.forEach(function(v){
 <div style="margin-bottom:10px"><a href="https://buy.stripe.com/dRm8wP4N8gQM5Lm9j9aMU03" target="_blank" rel="noopener" style="display:inline-block;background:#f59e0b;color:white;font-weight:700;font-size:0.93rem;padding:11px 22px;border-radius:10px;text-decoration:none">📘 全6課のPDFを買う ¥1,480</a>
 </div>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<button onclick="document.getElementById('lockedModal').classList.remove('show');showSubModal()" style="background:linear-gradient(135deg,#0891b2,#29abe2);color:white;border:none;border-radius:10px;padding:11px 22px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit">登録する →</button>
+<button onclick="document.getElementById('lockedModal').classList.remove('show');showSubModal()" style="background:linear-gradient(135deg,#0891b2,#29abe2);color:white;border:none;border-radius:10px;padding:11px 22px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit">会員コースについて →</button>
 <button onclick="document.getElementById('lockedModal').classList.remove('show')" style="background:#f1f5f9;color:#64748b;border:none;border-radius:10px;padding:11px 22px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">閉じる</button>
 </div>
 </div>
 </div>
 <div class="community-wrap">
-<div hidden style="background:white;border-radius:12px;border:1.5px solid #bae6fd;padding:12px 20px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center">
+<div hidden style="background:white;border-radius:12px;border:1.5px solid #bae6fd;padding:12px 20px;margin-bottom:14px;display:none;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center">
 <div style="text-align:center">
 <div style="font-size:1.4rem;font-weight:700;color:#0891b2" id="stat-learners">—</div>
 <div style="font-size:0.72rem;color:#64748b">今週の学習者</div>
@@ -502,11 +511,28 @@ style="flex:1;padding:7px 10px;border-radius:8px;border:1.5px solid #bae6fd;font
 </div>
 </div>
 </div>
+<div class="lang-picker" id="lang-picker">
+<span>翻訳 / Translation:</span>
+<button type="button" data-lang="all" onclick="setShowLang('all')">すべて / All</button>
+<button type="button" data-lang="en" onclick="setShowLang('en')">🇺🇸 English</button>
+<button type="button" data-lang="zh" onclick="setShowLang('zh')">🇨🇳 中文</button>
+<button type="button" data-lang="ko" onclick="setShowLang('ko')">🇰🇷 한국어</button>
+<button type="button" data-lang="vi" onclick="setShowLang('vi')">🇻🇳 Tiếng Việt</button>
+</div>
+<script>
+function setShowLang(l){
+document.body.classList.remove('show-en','show-zh','show-ko','show-vi');
+if(l&&l!=='all')document.body.classList.add('show-'+l);
+document.querySelectorAll('#lang-picker button').forEach(b=>b.classList.toggle('active',b.dataset.lang===(l||'all')));
+try{localStorage.setItem('naomi_show_lang',l||'all');}catch(e){}
+}
+(function(){var l='all';try{l=localStorage.getItem('naomi_show_lang')||'all';}catch(e){}setShowLang(l);})();
+</script>
 <div class="lesson-bar">
 <button class="lesson-tab active" onclick="switchLesson(1,this)">第1課 会議の準備</button>
+<button class="lesson-tab" onclick="switchLesson(4,this)">第4課 メール基礎</button>
 <button class="lesson-tab" onclick="checkSubAndSwitch(2,this)">🔒 第2課 意見を言う</button>
 <button class="lesson-tab" onclick="checkSubAndSwitch(3,this)">🔒 第3課 賛成・反対</button>
-<button class="lesson-tab" onclick="switchLesson(4,this)">第4課 メール基礎</button>
 <button class="lesson-tab" onclick="checkSubAndSwitch(5,this)">🔒 第5課 依頼メール</button>
 <button class="lesson-tab" onclick="checkSubAndSwitch(6,this)">🔒 第6課 お詫びメール</button>
 <button class="lesson-tab" onclick="checkSubAndSwitch('expr',this)">🔒 表現まとめ</button>
@@ -1232,7 +1258,7 @@ explain:'「〜は私が担当します」は役割を引き受ける丁寧な�
 choices:['事前に関係者に話を通しておく','会議室の準備をする','議事録を書く','資料を配る'],correct:0,
 explain:'根回しは日本のビジネス文化で重要な「事前調整」です。',explainEn:"'Nemawashi' is an important Japanese business practice of prior consultation."},
 ],
-sort:[{instruction:'正しい順番に並べ替えてください',parts:['定例会議を','では、','始めます。'],answer:[1,0,2],correct:'では、定例会議を始めます。'}]
+sort:[{instruction:'正しい順番に並べ替えてください',parts:['定例会議を','では、','始めます。'],answer:[1,0,2],correct:'では、定例会議を始めます。',hint:'Let\'s start the regular meeting.'}]
 },
 ]
 };
@@ -1289,7 +1315,7 @@ explain:'「単刀直入」は回り道をせずに直接言うことです。N2
 choices:['よろしければ、一点よろしいでしょうか。','話があります。','ちょっと待って。','いいですか。'],correct:0,
 explain:'「よろしければ、一点よろしいでしょうか」は会議での割り込みの丁寧な表現です。',explainEn:"'よろしければ、一点よろしいでしょうか' is a polite way to ask to speak in a meeting."},
 ],
-sort:[{instruction:'正しい順番に並べ替えてください',parts:['申し上げますと、','私の見解を','〜と考えております。'],answer:[1,0,2],correct:'私の見解を申し上げますと、〜と考えております。'}]
+sort:[{instruction:'正しい順番に並べ替えてください',parts:['申し上げますと、','私の見解を','〜と考えております。'],answer:[1,0,2],correct:'私の見解を申し上げますと、〜と考えております。',hint:'If I may share my view, I think ~.'}]
 },
 ]
 };
@@ -1361,10 +1387,18 @@ vocabSections:[{id:'s1',title:'メール基礎語彙（プレビュー）',words
 {jp:'件名',rd:'けんめい',en:'subject line',zh:'邮件主题',ko:'제목',vi:'tiêu đề'},
 {jp:'宛先',rd:'あてさき',en:'recipient / addressee',zh:'收件人',ko:'수신자',vi:'người nhận'},
 {jp:'添付（する）',rd:'てんぷ',en:'to attach / attachment',zh:'附件/附上',ko:'첨부하다',vi:'đính kèm'},
-{jp:'拝啓・敬具',rd:'はいけい・けいぐ',en:'Dear Sir/Madam (formal letter)',zh:'敬启/谨上',ko:'배경·경구 (편지 형식)',vi:'kính thưa / kính bút'},
+{jp:'拝啓・敬具',rd:'はいけい・けいぐ',en:'Dear Sir/Madam (formal letter)',zh:'敬启/谨上',ko:'배경·경구 (편지 형식)',vi:'kính thưa / kính bút',usage:'手紙で使う言葉です。メールでは使わず「お世話になっております」で始めます。 / Used in paper letters, not in emails.'},
+{jp:'本文',rd:'ほんぶん',en:'body (of an email)',zh:'正文',ko:'본문',vi:'nội dung thư'},
+{jp:'返信（する）',rd:'へんしん',en:'to reply',zh:'回复',ko:'답장하다',vi:'trả lời thư'},
+{jp:'転送（する）',rd:'てんそう',en:'to forward',zh:'转发',ko:'전달하다',vi:'chuyển tiếp'},
+{jp:'署名',rd:'しょめい',en:'email signature',zh:'签名',ko:'서명',vi:'chữ ký'},
+{jp:'取り急ぎ',rd:'とりいそぎ',en:'for now / just a quick note',zh:'先简单告知',ko:'우선 급히',vi:'tạm thời báo nhanh'},
+{jp:'何卒',rd:'なにとぞ',en:'kindly / I humbly ask',zh:'恳请',ko:'아무쪼록',vi:'kính mong'},
 ]}],
 exprSections:[{id:'e1',title:'メールの書き出し（プレビュー）',exprs:[
 {jp:'お世話になっております。〔社名〕の〔名前〕でございます。',en:'Thank you for your continued support. This is [name] from [company].',zh:'一直承蒙关照。我是〔公司〕的〔姓名〕。',ko:'신세를 지고 있습니다. 〔회사〕의 〔이름〕입니다.',vi:'Cảm ơn sự hỗ trợ liên tục. Đây là〔tên〕từ〔công ty〕.'},
+{jp:'資料を添付いたしますので、ご確認ください。',en:'I have attached the materials. Please take a look.',zh:'附上资料，请您确认。',ko:'자료를 첨부하오니 확인해 주십시오.',vi:'Tôi xin gửi kèm tài liệu, mong anh/chị xem qua.'},
+{jp:'ご確認のほど、よろしくお願いいたします。',en:'Thank you in advance for checking.',zh:'烦请确认，拜托了。',ko:'확인 부탁드립니다.',vi:'Kính nhờ anh/chị xác nhận.'},
 ]}],
 dialogueSections:[{id:'d1',title:'メール例（プレビュー）',lines:[
 {sp:'件名',ja:'【ご確認】〇〇プロジェクトの日程について',en:'[Confirmation] Regarding the schedule of the XX project',zh:'【确认】关于○○项目的日程',ko:'【확인】○○ 프로젝트 일정에 대해',vi:'[Xác nhận] Về lịch trình dự án XX'},
@@ -1374,7 +1408,13 @@ scenarios:[{id:'s1',title:'シナリオ1：メールの件名',quiz:[
 {q:'ビジネスメールの件名として最も適切なのは？',qEn:'Which subject line is most appropriate for a business email?',
 choices:['【ご確認】プロジェクト日程について','こんにちは','メールです','よろしくお願いします'],correct:0,
 explain:'件名は【】で目的を示し、内容が一目でわかるように書きます。',explainEn:'Use 【】 to indicate the purpose and make the content clear at a glance.'},
-],sort:[{instruction:'正しい順番に並べ替えてください',parts:['お世話に','なっております。'],answer:[0,1],correct:'お世話になっております。'}]}]
+{q:'社外の人へのメールの書き出しは？',qEn:'How do you start an email to someone outside your company?',
+choices:['お世話になっております。','拝啓','お疲れ様です。','こんにちは。'],correct:0,
+explain:'社外には「お世話になっております」。「お疲れ様です」は社内、「拝啓」は手紙で使います。',explainEn:"Use 'Osewa ni natte orimasu' outside the company. 'Otsukaresama desu' is for colleagues; 'Haikei' is for letters."},
+{q:'資料をメールにつけて送る時の言い方は？',qEn:'How do you say you are sending materials with the email?',
+choices:['資料を添付いたします。','資料を入れました。','資料を貼ります。','資料をあげます。'],correct:0,
+explain:'メールにファイルをつけることを「添付する」と言います。',explainEn:"Attaching a file to an email is 'tenpu suru'."},
+],sort:[{instruction:'正しい順番に並べ替えてください',parts:['お世話に','なっております。'],answer:[0,1],correct:'お世話になっております。',hint:'Thank you for your continued support.'}]}]
 };
 const L5={
 vocabSections:[{id:'s1',title:'依頼メール語彙（プレビュー）',words:[
@@ -1395,7 +1435,7 @@ scenarios:[{id:'s1',title:'シナリオ1：依頼メール',quiz:[
 {q:'依頼メールで最も丁寧な表現は？',qEn:'Which is the most polite expression for a request email?',
 choices:['恐れ入りますが、〜していただけますでしょうか。','〜してください。','〜お願いします。','〜してほしいです。'],correct:0,
 explain:'「恐れ入りますが、〜していただけますでしょうか」は最も丁寧な依頼表現です。',explainEn:"'Osoreirimasu ga, ~shite itadakemasu deshō ka' is the most polite request form."},
-],sort:[{instruction:'正しい順番に並べ替えてください',parts:['いたしますが、','お手数を','よろしくお願いいたします。'],answer:[1,0,2],correct:'お手数をいたしますが、よろしくお願いいたします。'}]}]
+],sort:[{instruction:'正しい順番に並べ替えてください',parts:['おかけいたしますが、','お手数を','よろしくお願いいたします。'],answer:[1,0,2],correct:'お手数をおかけいたしますが、よろしくお願いいたします。',hint:'Sorry for the trouble, but thank you in advance.'}]}]
 };
 const L6={
 vocabSections:[{id:'s1',title:'お詫びメール語彙（プレビュー）',words:[
@@ -1416,7 +1456,7 @@ scenarios:[{id:'s1',title:'シナリオ1：お詫びメール',quiz:[
 {q:'お詫びメールの最初に言う言葉は？',qEn:'What do you say at the start of an apology email?',
 choices:['この度は多大なご迷惑をおかけし、誠に申し訳ございませんでした。','すみませんでした。','ごめんなさい。','迷惑をかけました。'],correct:0,
 explain:'「多大なご迷惑をおかけし」は深刻なお詫びの時に使う重要な表現です。',explainEn:"'Tadai na go-meiwaku wo okake shi' is an important expression for serious apologies."},
-],sort:[{instruction:'正しい順番に並べ替えてください',parts:['誠に申し訳','この度は','ございませんでした。'],answer:[1,0,2],correct:'この度は誠に申し訳ございませんでした。'}]}]
+],sort:[{instruction:'正しい順番に並べ替えてください',parts:['誠に申し訳','この度は','ございませんでした。'],answer:[1,0,2],correct:'この度は誠に申し訳ございませんでした。',hint:'We sincerely apologize for this matter.'}]}]
 };
 const allData={l1:L1,l2:L2,l3:L3,l4:L4,l5:L5,l6:L6};
 const learned={l1:new Set(),l2:new Set(),l3:new Set(),l4:new Set(),l5:new Set(),l6:new Set()};
@@ -1562,6 +1602,7 @@ const nextBtn=document.getElementById(`${lesson}-next-btn`);
 document.querySelectorAll(`#${lesson}-practice-area .choice-btn`).forEach(b=>b.disabled=true);
 if(idx===q.correct){
 btn.classList.add('correct');ps.score++;
+document.querySelectorAll(`#${lesson}-practice-area .score-val`).forEach(s=>s.textContent=ps.score);
 fb.className='feedback ok show';
 fb.innerHTML=`✅ 正解！<br><span style="font-size:0.82rem">${q.explain}</span><br><span style="font-size:0.78rem;color:var(--gray)">${q.explainEn}</span>`;
 speak(q.choices[q.correct],'ja-JP');
@@ -1581,21 +1622,29 @@ ps.qi++;ps.answered=false;
 if(ps.qi>=scenarios[ps.si].quiz.length){ps.si++;ps.qi=0;}
 renderPractice(lesson);
 }
+function shuffleParts(ex){
+const parts=[...ex.parts];
+for(let t=0;t<20;t++){
+const p=[...parts].sort(()=>Math.random()-0.5);
+if(parts.length<2||p.join('')!==ex.correct)return p;
+}
+return [...parts].reverse();
+}
 function renderSort(lesson,sc,area){
 const ex=sc.sort[0];
-sortPlaced=[];sortPool=[...ex.parts].sort(()=>Math.random()-0.5);
+sortPlaced=[];sortPool=shuffleParts(ex);
 area.innerHTML=`<div class="scenario-card">
 <div class="scenario-header"><h3>${sc.title}</h3><span>並べ替え</span></div>
 <div class="question-area">
 <div class="question-label">並べ替え練習</div>
-<div class="question-text">${ex.instruction}</div>
+<div class="question-text">${ex.instruction}${ex.hint?`<br><span style="font-size:0.8rem;color:var(--gray);font-weight:400">${ex.hint}</span>`:''}</div>
 <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:8px">タップして移動</div>
 <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:4px">単語プール</div>
 <div class="sort-pool" id="sort-pool">${sortPool.map((p,i)=>`<div class="sort-chip" id="chip-pool-${i}" onclick="moveChip('${lesson}','pool',${i})">${p}</div>`).join('')}</div>
 <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:4px">答え</div>
 <div class="sort-answer" id="sort-answer"><span style="color:#94a3b8;font-size:0.78rem;align-self:center">ここに並べてください</span></div>
 <div style="display:flex;gap:8px">
-<button class="check-sort-btn" onclick="checkSort('${lesson}')">確認する ✓</button>
+<button class="check-sort-btn" id="${lesson}-sort-check-btn" onclick="checkSort('${lesson}')">確認する ✓</button>
 <button class="check-sort-btn" style="background:var(--gray)" onclick="resetSort('${lesson}')">リセット 🔄</button>
 </div>
 <div class="feedback" id="${lesson}-sort-feedback" style="margin-top:12px"></div>
@@ -1622,10 +1671,13 @@ function checkSort(lesson){
 const ex=allData[lesson].scenarios[practiceState[lesson].si].sort[0];
 const fb=document.getElementById(`${lesson}-sort-feedback`);
 const nextBtn=document.getElementById(`${lesson}-sort-next-btn`);
+if(sortPlaced.length===0)return;
+const ckBtn=document.getElementById(`${lesson}-sort-check-btn`);if(ckBtn){if(ckBtn.disabled)return;ckBtn.disabled=true;ckBtn.style.opacity='0.5';}
 const userAnswer=sortPlaced.map(i=>i.word).join('');
 if(userAnswer===ex.correct){
 fb.className='feedback ok show';fb.innerHTML=`✅ 正解！<br><strong>${ex.correct}</strong>`;
 practiceState[lesson].score++;
+document.querySelectorAll(`#${lesson}-practice-area .score-val`).forEach(s=>s.textContent=practiceState[lesson].score);
 document.querySelectorAll('.sort-chip.placed').forEach(c=>c.classList.add('correct-chip'));
 speak(ex.correct,'ja-JP');
 }else{
@@ -1637,7 +1689,7 @@ document.querySelectorAll('.sort-chip').forEach(c=>{c.onclick=null;c.style.curso
 nextBtn.disabled=false;
 }
 function resetSort(lesson){
-sortPlaced=[];sortPool=[...allData[lesson].scenarios[practiceState[lesson].si].sort[0].parts].sort(()=>Math.random()-0.5);
+sortPlaced=[];sortPool=shuffleParts(allData[lesson].scenarios[practiceState[lesson].si].sort[0]);
 document.getElementById(`${lesson}-sort-feedback`).className='feedback';
 document.getElementById(`${lesson}-sort-next-btn`).disabled=true;
 refreshSort(lesson);
@@ -1734,16 +1786,23 @@ function saveUserStats(stats) {
 try { localStorage.setItem('naomi_stats', JSON.stringify(stats)); } catch(e) {}
 }
 let userStats = loadUserStats();
+// 日付は端末の時刻（日本なら日本時間）で数える
+function localDateStr(d) {
+const y = d.getFullYear();
+const m = String(d.getMonth()+1).padStart(2,'0');
+const day = String(d.getDate()).padStart(2,'0');
+return `${y}-${m}-${day}`;
+}
 // Record today as a study day
 function recordStudyDay() {
-const today = new Date().toISOString().slice(0,10);
+const today = localDateStr(new Date());
 if(!userStats.studyDates.includes(today)) {
 userStats.studyDates.push(today);
 }
 // Update streak
 const yesterday = new Date();
 yesterday.setDate(yesterday.getDate()-1);
-const yStr = yesterday.toISOString().slice(0,10);
+const yStr = localDateStr(yesterday);
 if(userStats.lastStudyDate === today) {
 // already recorded today
 } else if(userStats.lastStudyDate === yStr) {
@@ -1756,7 +1815,7 @@ userStats.lastStudyDate = today;
 const now = new Date();
 const weekStart = new Date(now);
 weekStart.setDate(now.getDate() - now.getDay());
-const weekStartStr = weekStart.toISOString().slice(0,10);
+const weekStartStr = localDateStr(weekStart);
 if(userStats.weekStart !== weekStartStr) {
 userStats.weeklyWords = 0;
 userStats.weekStart = weekStartStr;
@@ -1816,12 +1875,13 @@ function buildGrassGraph() {
 const grid = document.getElementById('grass-grid');
 const monthsEl = document.getElementById('grass-month-labels') || document.getElementById('grass-months');
 if(!grid) return;
+grid.innerHTML = ''; // 描き直す前に前のマスを消す（重複防止）
 const today = new Date();
+const todayStr = localDateStr(today);
 const weeks = 17; // ~4 months
-const startDate = new Date(today);
-startDate.setDate(today.getDate() - (weeks*7 - 1));
-// Align to Sunday
-startDate.setDate(startDate.getDate() - startDate.getDay());
+// 今週の日曜日から数えて17週前まで（最後の列に必ず今日が入る）
+const startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+startDate.setDate(startDate.getDate() - startDate.getDay() - (weeks-1)*7);
 const studySet = new Set(userStats.studyDates || []);
 // Count words per day (approximate from learned sets)
 const totalLearned = userStats.totalWords || 0;
@@ -1834,14 +1894,14 @@ weekEl.className = 'grass-week';
 for(let d = 0; d < 7; d++) {
 const date = new Date(startDate);
 date.setDate(startDate.getDate() + w*7 + d);
-const dateStr = date.toISOString().slice(0,10);
+const dateStr = localDateStr(date);
 if(date.getDate() === 1 || (w===0 && d===0)) {
 monthLabels.push({week:w, label:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'][date.getMonth()]});
 lastMonth = date.getMonth();
 }
 const studied = studySet.has(dateStr);
-const isToday = dateStr === today.toISOString().slice(0,10);
-const isFuture = date > today;
+const isToday = dateStr === todayStr;
+const isFuture = dateStr > todayStr;
 let level = 0;
 if(studied) level = 2; // default studied
 if(isToday && studied) level = 4;
@@ -1873,6 +1933,10 @@ monthsEl.appendChild(label);
 lastW = m.week;
 });
 }
+// スマホでは最新（右端）が見えるようにスクロール
+grid.scrollLeft = grid.scrollWidth;
+const wrap = grid.parentElement && grid.parentElement.parentElement;
+if(wrap) wrap.scrollLeft = wrap.scrollWidth;
 const totalDays = studySet.size;
 const totalEl = document.getElementById('grass-total-days');
 if(totalEl) totalEl.textContent = `合計 ${totalDays} 日学習`;
@@ -1966,7 +2030,7 @@ style.textContent = '@keyframes slideIn{from{transform:translateX(100px);opacity
 document.head.appendChild(style);
 // ══ FREE START ══
 function startFree(ev){try{ev.preventDefault();}catch(e){}
- const t=document.querySelector('.lesson-tab');if(t){t.click();t.scrollIntoView({behavior:'smooth',block:'start'});}}
+ const t=document.querySelector('.lesson-tab');if(t){t.click();const v=document.querySelector('#lesson-1 .tab-btn');if(v)v.click();t.scrollIntoView({behavior:'smooth',block:'start'});}}
 // ══ SUBSCRIPTION SYSTEM ══
 let isSubscribed = false;
 // Check localStorage for subscription status
