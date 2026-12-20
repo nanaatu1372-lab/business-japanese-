@@ -146,6 +146,7 @@ body{font-family:'Lato','Noto Sans JP',sans-serif;background:#f0faff;color:#1e29
 .purchase-banner{color:white;padding:20px;text-align:center}
 .purchase-banner a{display:inline-block;background:white;font-weight:700;font-size:1rem;padding:12px 32px;border-radius:30px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,0.2);margin-top:12px}
 .preview-notice{padding:10px 18px;font-size:0.8rem;text-align:center}
+body.bj-unlocked .purchase-banner,body.bj-unlocked .preview-notice{display:none}
 .qr-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center}
 .qr-modal.show{display:flex}
 .qr-box{background:white;border-radius:20px;padding:32px 28px 24px;text-align:center;max-width:340px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
@@ -288,7 +289,7 @@ body.show-vi .lang-row.lang-en,body.show-vi .lang-row.lang-zh,body.show-vi .lang
 </div>
 </div>
 <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:14px 16px">
-<div style="font-size:0.9rem;font-weight:700;color:#c2410c;margin-bottom:8px">🔒 会員コース（準備中）</div>
+<div id="welcome-paid-title" style="font-size:0.9rem;font-weight:700;color:#c2410c;margin-bottom:8px">🔒 購入した方が使える内容（¥980）</div>
 <div style="font-size:0.82rem;color:#475569;line-height:1.7">
 第2・3・5・6課<br>
 表現まとめ・会話練習<br>
@@ -316,25 +317,24 @@ body.show-vi .lang-row.lang-en,body.show-vi .lang-row.lang-zh,body.show-vi .lang
 </div>
 <div style="display:flex;align-items:flex-start;gap:12px">
 <div style="width:26px;height:26px;border-radius:50%;background:#0891b2;color:white;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex-shrink:0">5</div>
-<div style="font-size:0.84rem;color:#475569;padding-top:3px">会員コース（準備中）では：<strong>会話練習・レベルチェック・認定書</strong>が使えるようになります</div>
+<div style="font-size:0.84rem;color:#475569;padding-top:3px">PDFワークブック（¥980）を買うと：<strong>第2・3・5・6課・会話練習・レベルチェック・認定書</strong>もこのページで使えます</div>
 </div>
 </div>
 <div style="background:#fffbeb;border:2px solid #fbbf24;border-radius:12px;padding:18px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
 <div style="flex:1;min-width:240px">
 <div style="font-size:1.05rem;font-weight:700;color:#7c2d12;margin-bottom:4px">📘 全6課をPDFで — 会議とメールのビジネス日本語 ワークブック</div>
-<div style="font-size:0.8rem;color:#78350f;line-height:1.7">A4・24ページ／語彙76語（英・中・韓・越訳つき）／会話例・メール例／練習とロールプレイ33問／レベルチェック20問・解答つき。印刷して授業や通勤中の学習に。<br><span style="opacity:.8">24-page printable PDF workbook for all 6 lessons, with answers. Instant download after payment.</span>
+<div style="font-size:0.8rem;color:#78350f;line-height:1.7">A4・24ページ／語彙76語（英・中・韓・越訳つき）／会話例・メール例／練習とロールプレイ33問／レベルチェック20問・解答つき。印刷して授業や通勤中の学習に。<br><b>🔓 購入すると、このページの鍵つきの課（第2・3・5・6課・表現まとめ・会話練習・レベルチェック・認定書）もすべて開きます。</b><br><span style="opacity:.8">24-page printable PDF workbook for all 6 lessons, with answers. Instant download after payment. Also unlocks all locked lessons on this page.</span>
 <div style="font-size:0.8rem;color:#78350f;line-height:1.7;margin-top:8px;padding-top:8px;border-top:1px dashed #fbbf24"><b>6課のテーマ</b>：①会議の準備 ②意見を言う ③賛成・反対 ④ビジネスメール基礎 ⑤依頼メール ⑥お詫びメール<br><b>例文</b>：「では、定例会議を始めさせていただきます。」<span style="opacity:.8">（Let us now begin the regular meeting.）</span><br><b>こんな方に</b>：日常会話ができて、会議やメールの丁寧な日本語を身につけたい方。まず無料の第1課・第4課で内容をお試しください。</div>
 <details style="font-size:0.8rem;color:#78350f;margin-top:8px"><summary style="cursor:pointer;font-weight:700">購入前のよくある質問 / FAQ</summary>
-<div style="line-height:1.7;margin-top:6px"><b>Q. PDFはいつ受け取れますか？</b><br>A. 決済が終わると、すぐにダウンロードできます（デジタルコンテンツ）。<span style="opacity:.8">Download right after payment.</span><br><b>Q. 返品・返金はできますか？</b><br>A. 考え方は<a href="tokushoho.html" style="color:#7c2d12;text-decoration:underline">特定商取引法に基づく表記</a>をご覧ください。<br><b>Q. 支払い方法は？</b><br>A. クレジットカード（Stripe）です。</div></details>
+<div style="line-height:1.7;margin-top:6px"><b>Q. PDFはいつ受け取れますか？</b><br>A. 決済が終わると、すぐにダウンロードできます（デジタルコンテンツ）。<span style="opacity:.8">Download right after payment.</span><br><b>Q. 返品・返金はできますか？</b><br>A. 考え方は<a href="tokushoho.html" style="color:#7c2d12;text-decoration:underline">特定商取引法に基づく表記</a>をご覧ください。<br><b>Q. 鍵つきの課はどうやって開きますか？</b><br>A. 支払い完了画面の「鍵つきの課を開く」リンクを押すと、そのブラウザで開きます。別のスマホやパソコンでは、同じ画面に出る解錠コードをこのページの「購入済みの方へ」に入れてください。<span style="opacity:.8">Use the link or the unlock code shown after payment.</span><br><b>Q. 支払い方法は？</b><br>A. クレジットカード（Stripe）です。</div></details>
 </div>
 </div>
 <a href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" target="_blank" rel="noopener" style="background:#f59e0b;color:white;border-radius:10px;padding:12px 24px;font-size:0.95rem;font-weight:700;text-decoration:none;white-space:nowrap">購入する ¥980（税込）</a>
 </div>
-<div style="background:linear-gradient(135deg,#0369a1,#0891b2);color:white;border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-<div>
-<div style="font-size:1rem;font-weight:700;margin-bottom:2px">会員コースを準備中です</div>
-<div style="font-size:0.78rem;opacity:0.85">第2・3・5・6課・会話練習・認定書。公開のときに このページでお知らせします / Members' course coming soon</div>
-</div>
+<div id="unlock-box" style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:12px;padding:16px 18px;text-align:center">
+<div id="unlock-box-title" style="font-size:1rem;font-weight:700;color:#0369a1;margin-bottom:4px">🔓 購入済みの方へ / Already purchased?</div>
+<div id="unlock-box-text" style="font-size:0.8rem;color:#475569;line-height:1.7;margin-bottom:10px">支払い完了画面の「鍵つきの課を開く」リンクを押すか、そこに出た<b>解錠コード</b>を入れてください。第2・3・5・6課・表現まとめ・会話練習・レベルチェック・認定書が使えるようになります。<br><span style="opacity:.8">Tap the unlock link on the payment-complete screen, or enter the unlock code shown there.</span></div>
+<div id="unlock-box-form"><div class="bj-unlock-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center"><input id="unlock-input1" type="text" autocomplete="off" autocapitalize="characters" placeholder="BJ980-●●●●●●" aria-label="解錠コード / Unlock code" style="padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.9rem;font-family:inherit;width:170px;max-width:100%" onkeydown="if(event.key==='Enter')submitUnlock('1')"><button type="button" onclick="submitUnlock('1')" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">開く / Unlock</button></div><div id="unlock-msg1" role="status" style="font-size:0.76rem;color:#b91c1c;margin-top:6px;min-height:1em"></div></div>
 </div>
 </div>
 </div>
@@ -366,8 +366,8 @@ list.forEach(function(v){
 
 <div class="qr-modal" id="subModal">
 <div class="qr-box" style="max-width:420px;width:94%">
-<h3 style="color:#0369a1;margin-bottom:6px">🔓 会員コース（準備中）</h3>
-<p style="font-size:0.82rem;color:#64748b;margin-bottom:16px">ログインして使える会員コースを準備しています。公開したら このページでお知らせします。</p>
+<h3 style="color:#0369a1;margin-bottom:6px">🔓 購入すると使える内容</h3>
+<p style="font-size:0.82rem;color:#64748b;margin-bottom:16px">全6課ワークブック（¥980）を買うと、PDFに加えて、このページの次の内容も使えるようになります。</p>
 <div style="background:#f0faff;border-radius:10px;padding:14px;margin-bottom:16px">
 <div style="font-size:0.85rem;font-weight:700;color:#0891b2;margin-bottom:8px">含まれるコンテンツ</div>
 <div style="font-size:0.82rem;color:#475569;line-height:1.8">
@@ -382,7 +382,8 @@ list.forEach(function(v){
 </div>
 </div>
 <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:0.78rem;color:#065f46">
-ℹ️ 会員コースの料金と内容は、公開のときに このページでお知らせします。
+<div style="font-weight:700;margin-bottom:6px">購入済みの方：解錠コードを入れてください</div>
+<div class="bj-unlock-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center"><input id="unlock-input2" type="text" autocomplete="off" autocapitalize="characters" placeholder="BJ980-●●●●●●" aria-label="解錠コード / Unlock code" style="padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.9rem;font-family:inherit;width:170px;max-width:100%" onkeydown="if(event.key==='Enter')submitUnlock('2')"><button type="button" onclick="submitUnlock('2')" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">開く / Unlock</button></div><div id="unlock-msg2" role="status" style="font-size:0.76rem;color:#b91c1c;margin-top:6px;min-height:1em"></div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
 <a href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" target="_blank" rel="noopener" style="display:inline-block;background:#f59e0b;color:white;font-weight:700;font-size:0.93rem;padding:11px 22px;border-radius:10px;text-decoration:none">📘 全6課のPDFを買う ¥980</a>
@@ -396,15 +397,26 @@ list.forEach(function(v){
 </p>
 </div>
 </div>
+<div class="qr-modal" id="unlockedModal">
+<div class="qr-box" style="max-width:400px;width:94%">
+<div style="font-size:2.2rem;margin-bottom:6px">🎉</div>
+<h3 style="color:#0369a1;margin-bottom:6px">ご購入ありがとうございます！</h3>
+<p style="font-size:0.85rem;color:#475569;margin-bottom:12px;line-height:1.7">鍵つきの課がすべて開きました。<br><span style="opacity:.8">All lessons are now unlocked.</span></p>
+<div id="unlocked-code-box" style="display:none;background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.8rem;color:#78350f;line-height:1.7">解錠コード：<b id="unlocked-code" style="font-size:1rem;letter-spacing:.05em"></b><br>別のスマホ・パソコンでは、このコードを入れてください。控えておくと安心です。</div>
+<p style="font-size:0.75rem;color:#94a3b8;margin-bottom:14px">この記録はこのブラウザに保存されます。</p>
+<button onclick="document.getElementById('unlockedModal').classList.remove('show');startFree()" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit;padding:11px 22px">学習を始める →</button>
+</div>
+</div>
 <div class="qr-modal" id="lockedModal">
 <div class="qr-box" style="max-width:380px;width:94%">
 <div style="font-size:2rem;margin-bottom:8px">🔒</div>
-<h3 style="color:#0369a1;margin-bottom:6px">会員コースで公開予定</h3>
-<p style="font-size:0.83rem;color:#64748b;margin-bottom:16px">この課は会員コースで公開する予定です。いまは第1課・第4課を無料で学べます。<br>全6課の内容は、<b>PDFワークブック（¥980）</b>ですぐに学べます。</p>
+<h3 style="color:#0369a1;margin-bottom:6px">購入した方が使える課です</h3>
+<p style="font-size:0.83rem;color:#64748b;margin-bottom:16px">第1課・第4課は無料で学べます。<br><b>全6課ワークブック（¥980）</b>を買うと、PDFに加えて、この課もこのページで使えるようになります。</p>
 <div style="margin-bottom:10px"><a href="https://buy.stripe.com/5kQaEX93ofMIb5G2ULaMU05" target="_blank" rel="noopener" style="display:inline-block;background:#f59e0b;color:white;font-weight:700;font-size:0.93rem;padding:11px 22px;border-radius:10px;text-decoration:none">📘 全6課のPDFを買う ¥980</a>
 </div>
+<div style="background:#f0f9ff;border-radius:10px;padding:10px 12px;margin-bottom:12px"><div style="font-size:0.78rem;font-weight:700;color:#0369a1;margin-bottom:6px">購入済みの方：解錠コード / Unlock code</div><div class="bj-unlock-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center"><input id="unlock-input3" type="text" autocomplete="off" autocapitalize="characters" placeholder="BJ980-●●●●●●" aria-label="解錠コード / Unlock code" style="padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.9rem;font-family:inherit;width:170px;max-width:100%" onkeydown="if(event.key==='Enter')submitUnlock('3')"><button type="button" onclick="submitUnlock('3')" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">開く / Unlock</button></div><div id="unlock-msg3" role="status" style="font-size:0.76rem;color:#b91c1c;margin-top:6px;min-height:1em"></div></div>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<button onclick="document.getElementById('lockedModal').classList.remove('show');showSubModal()" style="background:linear-gradient(135deg,#0891b2,#29abe2);color:white;border:none;border-radius:10px;padding:11px 22px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit">会員コースについて →</button>
+<button onclick="document.getElementById('lockedModal').classList.remove('show');showSubModal()" style="background:linear-gradient(135deg,#0891b2,#29abe2);color:white;border:none;border-radius:10px;padding:11px 22px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit">くわしく見る →</button>
 <button onclick="document.getElementById('lockedModal').classList.remove('show')" style="background:#f1f5f9;color:#64748b;border:none;border-radius:10px;padding:11px 22px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">閉じる</button>
 </div>
 </div>
@@ -666,7 +678,7 @@ try{localStorage.setItem('naomi_show_lang',l||'all');}catch(e){}
 <div style="font-size:0.83rem;opacity:0.85">🔒 有料コンテンツ</div>
 <div style="font-size:1.2rem;font-weight:700;margin-top:4px">第5課 依頼メール</div>
 <div style="font-size:0.88rem;opacity:0.9;margin-top:4px">丁寧な依頼・催促・断り方</div>
-<span style="color:#065f46;opacity:.8">会員コースで公開予定</span>
+<span style="opacity:.9">購入した方向けの課です</span>
 <div style="font-size:0.73rem;opacity:0.7;margin-top:8px">Stripe決済対応</div>
 </div>
 <div class="preview-notice" style="background:#f0fdf4;border-bottom:1px solid #bbf7d0;color:#065f46">
@@ -702,7 +714,7 @@ try{localStorage.setItem('naomi_show_lang',l||'all');}catch(e){}
 <div style="font-size:0.83rem;opacity:0.85">🔒 有料コンテンツ</div>
 <div style="font-size:1.2rem;font-weight:700;margin-top:4px">第6課 お詫びメール</div>
 <div style="font-size:0.88rem;opacity:0.9;margin-top:4px">謝罪・トラブル対応・フォロー</div>
-<span style="color:#7c2d12;opacity:.8">会員コースで公開予定</span>
+<span style="opacity:.9">購入した方向けの課です</span>
 <div style="font-size:0.73rem;opacity:0.7;margin-top:8px">Stripe決済対応</div>
 </div>
 <div class="preview-notice" style="background:#fff1f2;border-bottom:1px solid #fecdd3;color:#991b1b">
@@ -1046,45 +1058,6 @@ try{localStorage.setItem('naomi_show_lang',l||'all');}catch(e){}
 </div>
 <div id="rp-game" style="display:none;margin-top:8px"></div>
 
-</div>
-</div>
-<div id="lesson-roleplay" class="lesson-pane">
-<div style="max-width:760px;margin:0 auto;padding:24px 16px 48px">
-<div style="background:linear-gradient(135deg,#0891b2,#29abe2);color:white;border-radius:16px;padding:24px 28px;margin-bottom:24px;text-align:center">
-<div style="font-size:1.5rem;margin-bottom:6px">🎭</div>
-<h2 style="font-size:1.3rem;font-weight:700;margin-bottom:4px">会話練習 — ロールプレイ</h2>
-<p style="font-size:0.82rem;opacity:0.9">場面を選んで会話を練習しましょう</p>
-</div>
-<div id="rp-scene-select">
-<h3 style="font-size:0.95rem;font-weight:700;color:#0e7bb8;margin-bottom:14px">場面を選んでください</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
-<div class="rp-scene-btn" onclick="startRoleplay(0)" style="background:white;border:2px solid #bae6fd;border-radius:12px;padding:16px;cursor:pointer;transition:all .15s">
-<div style="font-size:1.3rem;margin-bottom:6px">🏢</div>
-<div style="font-size:0.93rem;font-weight:700;color:#0e7bb8">場面1</div>
-<div style="font-size:0.85rem;color:#0891b2;font-weight:600">会議の開始</div>
-<div style="font-size:0.75rem;color:#64748b;margin-top:4px">議題を伝え、会議を進行する</div>
-</div>
-<div class="rp-scene-btn" onclick="startRoleplay(1)" style="background:white;border:2px solid #bae6fd;border-radius:12px;padding:16px;cursor:pointer;transition:all .15s">
-<div style="font-size:1.3rem;margin-bottom:6px">💬</div>
-<div style="font-size:0.93rem;font-weight:700;color:#0e7bb8">場面2</div>
-<div style="font-size:0.85rem;color:#0891b2;font-weight:600">意見を言う</div>
-<div style="font-size:0.75rem;color:#64748b;margin-top:4px">懸念を丁寧に伝える</div>
-</div>
-<div class="rp-scene-btn" onclick="startRoleplay(2)" style="background:white;border:2px solid #bae6fd;border-radius:12px;padding:16px;cursor:pointer;transition:all .15s">
-<div style="font-size:1.3rem;margin-bottom:6px">🤝</div>
-<div style="font-size:0.93rem;font-weight:700;color:#0e7bb8">場面3</div>
-<div style="font-size:0.85rem;color:#0891b2;font-weight:600">反対・折衷</div>
-<div style="font-size:0.75rem;color:#64748b;margin-top:4px">丁寧に反対し、妥協点を探る</div>
-</div>
-<div class="rp-scene-btn" onclick="startRoleplay(3)" style="background:white;border:2px solid #bae6fd;border-radius:12px;padding:16px;cursor:pointer;transition:all .15s">
-<div style="font-size:1.3rem;margin-bottom:6px">📧</div>
-<div style="font-size:0.93rem;font-weight:700;color:#0e7bb8">場面4</div>
-<div style="font-size:0.85rem;color:#0891b2;font-weight:600">メール返信</div>
-<div style="font-size:0.75rem;color:#64748b;margin-top:4px">依頼メールに返事をする</div>
-</div>
-</div>
-</div>
-<div id="rp-game" style="display:none;margin-top:8px"></div>
 </div>
 </div>
 <div id="lesson-levelcheck" class="lesson-pane">
@@ -2030,12 +2003,46 @@ document.head.appendChild(style);
 // ══ FREE START ══
 function startFree(ev){try{ev.preventDefault();}catch(e){}
  const t=document.querySelector('.lesson-tab');if(t){t.click();const v=document.querySelector('#lesson-1 .tab-btn');if(v)v.click();t.scrollIntoView({behavior:'smooth',block:'start'});}}
-// ══ SUBSCRIPTION SYSTEM ══
+// ══ UNLOCK SYSTEM（980円の購入者向け）══
+// 支払い完了画面のリンク（?unlock=コード）か、解錠コードの入力で、このブラウザの鍵つきの課を開く。
+// 静的なページなので強い守りではない（コードを知っている人は誰でも開ける）。
 let isSubscribed = false;
-// Check localStorage for subscription status
-try {
-isSubscribed = localStorage.getItem('naomi_subscribed') === 'true';
-} catch(e) {}
+const BJ_UNLOCK_HASH = 'fbfe68efc2ed70d6c9e73c00d80e6e27c82fccc7de3d4ad1a6ff5fda6f29f03d';
+try { isSubscribed = localStorage.getItem('naomi_bj_unlocked') === '1'; } catch(e) {}
+function bjOnReady(fn){ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn);} else {fn();} }
+function normUnlock(s){ return String(s||'').normalize('NFKC').toUpperCase().replace(/[\s\-\u2010-\u2015\u2212\u30FC\uFF0D_]/g,''); }
+async function bjSha256(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); }
+async function checkUnlockCode(code){ const n = normUnlock(code); if(!n) return false; try { return (await bjSha256(n)) === BJ_UNLOCK_HASH; } catch(e) { return false; } }
+function saveUnlock(){ try { localStorage.setItem('naomi_bj_unlocked','1'); } catch(e) {} }
+function applyUnlocked(){
+isSubscribed = true;
+document.body.classList.add('bj-unlocked');
+updateTabStyles();
+const t = document.getElementById('welcome-paid-title'); if(t){ t.textContent = '🔓 購入済み：すべて使えます'; t.style.color = '#047857'; }
+const bt = document.getElementById('unlock-box-title'); if(bt){ bt.textContent = '✅ 購入済み / Unlocked'; bt.style.color = '#047857'; }
+const bx = document.getElementById('unlock-box-text'); if(bx){ bx.innerHTML = '第2・3・5・6課・表現まとめ・会話練習・レベルチェック・認定書が使えます。上の課のタブから選んでください。<br><span style="opacity:.8">All lessons are unlocked on this browser.</span>'; }
+const f = document.getElementById('unlock-box-form'); if(f){ f.style.display = 'none'; }
+const box = document.getElementById('unlock-box'); if(box){ box.style.background = '#f0fdf4'; box.style.borderColor = '#86efac'; }
+}
+function showUnlockedModal(code){
+const cb = document.getElementById('unlocked-code-box');
+if(cb){ if(code){ const n = normUnlock(code); document.getElementById('unlocked-code').textContent = n.slice(0,5)+'-'+n.slice(5); cb.style.display = 'block'; } else { cb.style.display = 'none'; } }
+document.getElementById('unlockedModal').classList.add('show');
+}
+async function submitUnlock(i){
+const inp = document.getElementById('unlock-input'+i), msg = document.getElementById('unlock-msg'+i);
+if(!inp) return;
+if(msg) msg.textContent = '';
+if(!normUnlock(inp.value)){ if(msg) msg.textContent = 'コードを入れてください / Please enter the code.'; return; }
+if(await checkUnlockCode(inp.value)){
+saveUnlock(); applyUnlocked();
+['lockedModal','subModal'].forEach(id=>{const m=document.getElementById(id); if(m) m.classList.remove('show');});
+inp.value = '';
+showUnlockedModal('');
+} else if(msg) {
+msg.textContent = 'コードがちがいます。支払い完了画面のコードをもう一度確かめてください。/ The code is not correct.';
+}
+}
 function checkSubAndSwitch(num, btn) {
 if(isSubscribed) {
 switchLesson(num, btn);
@@ -2047,14 +2054,18 @@ function showSubModal() {
 document.getElementById('lockedModal').classList.remove('show');
 document.getElementById('subModal').classList.add('show');
 }
-function activateTestSub() {
-isSubscribed = true;
-try { localStorage.setItem('naomi_subscribed', 'true'); } catch(e) {}
-document.getElementById('subModal').classList.remove('show');
-// Update tab styles to remove lock icons
-updateTabStyles();
-alert('テスト登録が完了しました！全コンテンツをご利用いただけます。');
-}
+// 支払い完了画面のリンクから来たとき（?unlock=コード）
+(function(){
+let code = null;
+try { const p = new URLSearchParams(location.search); code = p.get('unlock'); if(code !== null){ p.delete('unlock'); const q = p.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } } catch(e) {}
+if(code === null) return;
+checkUnlockCode(code).then(ok=>{
+bjOnReady(()=>{
+if(ok){ saveUnlock(); applyUnlocked(); showUnlockedModal(code); }
+else { const m = document.getElementById('unlock-msg1'); if(m) m.textContent = 'リンクのコードが読めませんでした。解錠コードを入れてください。'; const b = document.getElementById('unlock-box'); if(b) b.scrollIntoView({block:'center'}); }
+});
+});
+})();
 function updateTabStyles() {
 // Remove lock emoji from tab buttons when subscribed
 document.querySelectorAll('.lesson-tab').forEach(btn => {
@@ -2075,9 +2086,9 @@ body.style.display = 'none';
 btn.textContent = '使い方を見る';
 }
 }
-// On load, update tab styles if already subscribed
+// 前に開いたことがあるブラウザでは、最初から開いた状態にする
 if(isSubscribed) {
-document.addEventListener('DOMContentLoaded', updateTabStyles);
+bjOnReady(applyUnlocked);
 }
 
 // ══ ROLEPLAY DATA ══
