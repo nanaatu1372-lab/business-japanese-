@@ -1929,6 +1929,9 @@ monthsEl.appendChild(spacer);
 const label = document.createElement('div');
 label.textContent = m.label;
 label.style.flexShrink = '0';
+label.style.width = '0'; // 文字の幅で月の位置がずれないように
+label.style.overflow = 'visible';
+label.style.whiteSpace = 'nowrap';
 monthsEl.appendChild(label);
 lastW = m.week;
 });
