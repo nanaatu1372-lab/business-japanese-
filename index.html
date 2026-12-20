@@ -146,6 +146,8 @@ body{font-family:'Lato','Noto Sans JP',sans-serif;background:#f0faff;color:#1e29
 .purchase-banner{color:white;padding:20px;text-align:center}
 .purchase-banner a{display:inline-block;background:white;font-weight:700;font-size:1rem;padding:12px 32px;border-radius:30px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,0.2);margin-top:12px}
 .preview-notice{padding:10px 18px;font-size:0.8rem;text-align:center}
+.wb-btn{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:8px;padding:4px 10px;font-size:0.74rem;font-weight:700;cursor:pointer;font-family:inherit;margin-right:6px;white-space:nowrap}.wb-btn.in{background:#c2410c;color:white;border-color:#c2410c}
+@media print{.wb-btn,#wb-box{display:none!important}}
 body.bj-unlocked .purchase-banner,body.bj-unlocked .preview-notice{display:none}
 .qr-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center}
 .qr-modal.show{display:flex}
@@ -395,6 +397,12 @@ list.forEach(function(v){
 </p>
 </div>
 </div>
+<div class="qr-modal" id="wbModal">
+<div class="qr-box" style="max-width:420px;width:94%%;text-align:center">
+<div id="wb-modal-body"></div>
+<button type="button" onclick="wbClose()" style="margin-top:12px;background:#f1f5f9;color:#64748b;border:none;border-radius:10px;padding:9px 20px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:inherit">閉じる</button>
+</div>
+</div>
 <div class="qr-modal" id="comingModal">
 <div class="qr-box" style="max-width:360px;width:94%">
 <div style="font-size:2rem;margin-bottom:8px">🛠</div>
@@ -522,6 +530,19 @@ style="flex:1;padding:7px 10px;border-radius:8px;border:1.5px solid #bae6fd;font
 <div class="community-card-body">
 <div class="badge-grid" id="badge-grid"></div>
 </div>
+</div>
+</div>
+</div>
+<div id="wb-box" style="max-width:900px;margin:16px auto 0;padding:0 16px">
+<div style="background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+<div style="flex:1;min-width:220px">
+<div style="font-size:1rem;font-weight:700;color:#9a3412">📒 自分の単語帳 / My word book</div>
+<div id="wb-status" style="font-size:0.84rem;color:#7c2d12;margin-top:2px"></div>
+<div style="font-size:0.72rem;color:#9a3412;opacity:.8;margin-top:4px">覚えていない語彙・表現は「📒 単語帳へ」で入れられます。このブラウザに保存され、別のスマホ・パソコンには引き継がれません。</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button id="wb-review-btn" type="button" onclick="wbStartReview()" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit;background:#c2410c">復習する</button>
+<button type="button" onclick="wbShowList()" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit;background:white;color:#c2410c;border:1.5px solid #fdba74">一覧</button>
 </div>
 </div>
 </div>
@@ -1456,7 +1477,7 @@ return `<div class="lang-row lang-${l.key}"><div class="lang-info"><div class="l
 const noteTag=w.note?`<span style="font-size:0.68rem;background:#e0f7ff;color:#0369a1;padding:1px 7px;border-radius:5px;font-weight:700">${w.note}</span>`:'';
 const usageTag=w.usage?`<div style="font-size:0.72rem;color:#0891b2;background:#f0faff;border-radius:6px;padding:4px 8px;margin-top:4px;margin-bottom:2px;line-height:1.5">${w.usage}</div>`:'';
 return `<div class="vocab-card ${lesson}-vocab-card${lrn?' learned':''}" id="vc-${lesson}-${id}">${rows}
-<div class="card-footer" style="flex-direction:column;align-items:flex-start;gap:4px">${usageTag}<div style="display:flex;justify-content:flex-end;width:100%">${noteTag}<button class="learned-btn" onclick="toggleLearned('${lesson}','${id}')">${lrn?'✓ 覚えた！':'覚えた'}</button></div></div>
+<div class="card-footer" style="flex-direction:column;align-items:flex-start;gap:4px">${usageTag}<div style="display:flex;justify-content:flex-end;align-items:center;width:100%">${noteTag}<button type="button" class="wb-btn" data-wb="${lesson}:v:${id}" onclick="wbToggle('${lesson}','v','${id}')">📒 単語帳へ</button><button class="learned-btn" onclick="toggleLearned('${lesson}','${id}')">${lrn?'✓ 覚えた！':'覚えた'}</button></div></div>
 </div>`;
 }).join('')}</div>
 </div>`).join('');
@@ -1467,9 +1488,10 @@ if(!data.exprSections)return;
 document.getElementById(`${lesson}-expr-cards`).innerHTML=data.exprSections.map(sec=>`
 <div class="section-group visible" data-section="${sec.id}">
 <div class="section-title">${sec.title}</div>
-<div class="expr-grid">${sec.exprs.map(e=>`
+<div class="expr-grid">${sec.exprs.map((e,ei)=>`
 <div class="expr-card">
 <div class="expr-jp"><span class="expr-jp-text">${e.jp}</span>${sb(e.jp,'ja-JP')}</div>
+<div style="padding:0 14px 6px;text-align:right"><button type="button" class="wb-btn" data-wb="${lesson}:e:${sec.id}_${ei}" onclick="wbToggle('${lesson}','e','${sec.id}_${ei}')">📒 単語帳へ</button></div>
 ${langConfig.filter(l=>l.key!=='ja').map(l=>`
 <div class="lang-row lang-${l.key}" style="padding:9px 14px">
 <div class="lang-info"><div class="lang-label-sm">${l.flag} ${l.label}</div><div class="lang-text">${e[l.key]||'—'}</div></div>${sb(e[l.key]||'',l.code)}
@@ -2046,7 +2068,7 @@ const dates=[...(userStats.studyDates||[])].sort();
 const info=bjLessonInfo();
 const qScore=info.reduce((a,x)=>a+(x.best?x.best.score:0),0), qTotal=info.reduce((a,x)=>a+x.totalQ,0);
 const words=info.reduce((a,x)=>a+x.words,0), totalW=info.reduce((a,x)=>a+x.totalW,0);
-return {info,first:dates[0]||localDateStr(new Date()),days:dates.length,time:bjTimeText(userStats.studySeconds),qScore,qTotal,words,totalW,allDone:info.every(x=>x.done)};
+return {info,wbReviews:userStats.wbReviews||0,first:dates[0]||localDateStr(new Date()),days:dates.length,time:bjTimeText(userStats.studySeconds),qScore,qTotal,words,totalW,allDone:info.every(x=>x.done)};
 }
 function renderCertProgress(){
 const box=document.getElementById('cert-progress');if(!box)return;
@@ -2055,7 +2077,7 @@ box.innerHTML=S.info.map(x=>`<div style="display:flex;justify-content:space-betw
 <span>${x.done?'✅':'⬜'} ${x.title}</span>
 <span style="color:#64748b;font-size:0.76rem;text-align:right">覚えた語彙 ${x.words}/${x.totalW}　クイズ ${x.best?x.best.score+'/'+x.best.total:'まだ'}</span></div>`).join('');
 const left=S.info.filter(x=>!x.done).map(x=>x.title.split(' ')[0]);
-document.getElementById('cert-summary').innerHTML=`学習した日数：<b>${S.days}日</b>　学習時間：<b>${S.time}</b>　覚えた語彙：<b>${S.words}語</b>　クイズ正解：<b>${S.qScore}/${S.qTotal}問</b><br>`+
+document.getElementById('cert-summary').innerHTML=`学習した日数：<b>${S.days}日</b>　学習時間：<b>${S.time}</b>　覚えた語彙：<b>${S.words}語</b>　クイズ正解：<b>${S.qScore}/${S.qTotal}問</b>　単語帳の復習：<b>${S.wbReviews}回</b><br>`+
 (S.allDone?'<span style="color:#047857;font-weight:700">🎉 全6課の練習が終わりました。下で修了証を作れます。</span>':`<span style="color:#b45309">あと ${left.join('・')} の「練習」タブの4択クイズを最後までやると、修了証を作れます。</span>`);
 document.getElementById('cert-form').style.display=S.allDone?'block':'none';
 }
@@ -2091,7 +2113,7 @@ table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0 14px}th
 <div class="name">${main} <small>様</small></div>${sub?`<div class="sub">${sub}</div>`:''}${org?`<div class="org">${bjEsc(org)}</div>`:''}
 <div class="text">上記の方は、オンライン講座<br><b>「ビジネス会話 完全版 ― 会議とメールのビジネス日本語」</b><br>第1課から第6課までの学習を修了したことを証します。<br><span style="font-size:.78rem;color:#64748b">This is to certify that the above person has completed Lessons 1–6 of the online course "Business Conversation Complete Edition".</span></div>
 <table><tr><th>学習した課 / Lesson</th><th>覚えた語彙 / Words</th><th>練習クイズ（最高点）/ Quiz</th></tr>${rows}</table>
-<div class="rec"><div>学習期間：<b>${bjJpDate(S.first)} 〜 ${bjJpDate(today)}</b></div><div>学習した日数：<b>${S.days}日</b></div><div>学習時間（目安）：<b>${S.time}</b></div><div>覚えた語彙：<b>${S.words} / ${S.totalW}語</b>　クイズ正解：<b>${S.qScore} / ${S.qTotal}問</b></div></div>
+<div class="rec"><div>学習期間：<b>${bjJpDate(S.first)} 〜 ${bjJpDate(today)}</b></div><div>学習した日数：<b>${S.days}日</b></div><div>学習時間（目安）：<b>${S.time}</b></div><div>覚えた語彙：<b>${S.words} / ${S.totalW}語</b></div><div>練習クイズ正解：<b>${S.qScore} / ${S.qTotal}問</b></div><div>単語帳の復習：<b>${S.wbReviews}回</b></div></div>
 <div class="foot"><div>修了日：<b>${bjJpDate(userStats.certDate)}</b><br>発行日：${bjJpDate(today)}</div><div class="sign">講座「ビジネス会話 完全版」<div class="n">Nihongo Michi</div><div style="font-size:.75rem;color:#64748b">日本語講師 / Japanese Language Instructor</div></div></div>
 <div class="note">この修了証は、本講座で何をどれだけ学習したかを示すもので、公的な資格・検定ではありません。学習の記録は、学習者のブラウザに保存された記録から作成しています（学習時間はページを操作していた時間の目安）。受講料の支払いの証明には、Stripeから届く領収書（レシート）メールをご利用ください。<br>This certificate shows what and how much was studied in this course. It is not an official qualification. For proof of payment, please use the Stripe receipt email.</div>
 <div class="no">証明番号 / No.：${userStats.certNo}</div>
@@ -2100,6 +2122,72 @@ const w=window.open('','_blank');
 if(!w){msg.textContent='新しい画面が開けませんでした。ブラウザのポップアップの設定を確かめてください。';return;}
 w.document.write(html);w.document.close();
 }
+
+// ══ 自分の単語帳（間隔をあけて復習）══
+// 入れた次の日に1回目。「覚えた」と答えるたびに 3日後 → 7日後 → 14日後 と間をあける。
+// 14日後の復習でも「覚えた」なら卒業して単語帳から消える（4回続けて覚えた）。「まだ」なら次の日にもう一度。
+const WB_KEY='naomi_bj_wordbook';
+const WB_STEPS=[1,3,7,14];
+function wbLoad(){try{const d=JSON.parse(localStorage.getItem(WB_KEY)||'null');if(d&&d.items)return d;}catch(e){}return {items:{},graduated:0,reviews:0};}
+function wbSave(){try{localStorage.setItem(WB_KEY,JSON.stringify(wb));}catch(e){}}
+let wb=wbLoad();
+function wbAddDays(n){const d=new Date();d.setDate(d.getDate()+n);return localDateStr(d);}
+function wbFind(lesson,type,id){
+const data=allData[lesson];if(!data)return null;
+const secs=type==='v'?data.vocabSections:data.exprSections;if(!secs)return null;
+const cut=id.lastIndexOf('_'),sid=id.slice(0,cut),i=Number(id.slice(cut+1));
+const sec=secs.find(x=>x.id===sid);if(!sec)return null;
+const it=(type==='v'?sec.words:sec.exprs)[i];if(!it)return null;
+return {jp:it.jp,rd:it.rd||'',en:it.en||'',zh:it.zh||'',ko:it.ko||'',vi:it.vi||''};
+}
+function wbToggle(lesson,type,id){
+const key=`${lesson}:${type}:${id}`;
+if(wb.items[key]){delete wb.items[key];}
+else{const it=wbFind(lesson,type,id);if(!it)return;wb.items[key]=Object.assign({key,lesson,type,step:0,due:wbAddDays(1),added:localDateStr(new Date()),reviews:0},it);}
+wbSave();wbRefresh();
+}
+function wbDue(){const t=localDateStr(new Date());return Object.values(wb.items).filter(x=>x.due<=t).sort((a,b)=>a.due<b.due?-1:1);}
+function wbRefresh(){
+document.querySelectorAll('.wb-btn').forEach(b=>{const on=!!wb.items[b.dataset.wb];b.classList.toggle('in',on);b.textContent=on?'📒 単語帳に入っています':'📒 単語帳へ';});
+const n=Object.keys(wb.items).length,d=wbDue().length,st=document.getElementById('wb-status');
+if(st)st.innerHTML=n?`今日の復習：<b>${d}個</b>　単語帳：${n}個${wb.graduated?`　卒業：${wb.graduated}個`:''}`:`まだ入っていません${wb.graduated?`（卒業：${wb.graduated}個）`:''}`;
+const rb=document.getElementById('wb-review-btn');if(rb){rb.disabled=!d;rb.style.opacity=d?'1':'0.5';rb.textContent=d?`今日の復習 ${d}個`:'復習する';}
+}
+let wbQueue=[],wbIdx=0,wbShown=false;
+function wbTrans(x){let l='all';try{l=localStorage.getItem('naomi_show_lang')||'all';}catch(e){}
+const L={en:'🇺🇸',zh:'🇨🇳',ko:'🇰🇷',vi:'🇻🇳'};const keys=l==='all'?['en','zh','ko','vi']:[l];
+return keys.filter(k=>x[k]).map(k=>`<div style="font-size:0.86rem;color:#475569;margin-top:3px">${L[k]} ${bjEsc(x[k])}</div>`).join('');}
+function wbStartReview(){wbQueue=wbDue();wbIdx=0;wbShown=false;if(!wbQueue.length){wbShowList();return;}document.getElementById('wbModal').classList.add('show');wbRender();}
+function wbRender(){
+const body=document.getElementById('wb-modal-body');
+if(wbIdx>=wbQueue.length){body.innerHTML=`<div style="font-size:2rem">🎉</div><h3 style="color:#9a3412;margin:6px 0">今日の復習はおわりです</h3><p style="font-size:0.84rem;color:#64748b">単語帳：${Object.keys(wb.items).length}個　卒業：${wb.graduated||0}個</p>`;return;}
+const x=wbQueue[wbIdx];
+body.innerHTML=`<div style="font-size:0.75rem;color:#9a3412;margin-bottom:8px">📒 復習 ${wbIdx+1} / ${wbQueue.length}</div>
+<div style="font-size:1.5rem;font-weight:700;color:#1a3a5c;margin:10px 0 4px">${bjEsc(x.jp)}</div>
+${wbShown?`<div style="font-size:0.9rem;color:#64748b">${bjEsc(x.rd)}</div>${wbTrans(x)}
+<div style="margin:10px 0"><button type="button" onclick="speak(wbQueue[wbIdx].jp,'ja-JP')" style="background:#e0f2fe;border:none;border-radius:8px;padding:6px 12px;cursor:pointer">🔊 聞く</button></div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button type="button" onclick="wbAnswer(false)" style="background:#f1f5f9;color:#475569;border:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:inherit">まだ覚えていない</button><button type="button" onclick="wbAnswer(true)" style="background:#047857;color:white;border:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:inherit">覚えた ✓</button></div>`
+:`<div style="font-size:0.8rem;color:#94a3b8;margin:8px 0">意味と読み方を思い出してから、答えを見てください。</div><button type="button" onclick="wbShown=true;wbRender()" style="background:#c2410c;color:white;border:none;border-radius:10px;padding:11px 22px;font-weight:700;cursor:pointer;font-family:inherit">答えを見る</button>`}`;
+}
+function wbAnswer(ok){
+const x=wb.items[wbQueue[wbIdx].key];
+if(x){x.reviews=(x.reviews||0)+1;wb.reviews=(wb.reviews||0)+1;
+if(ok){if(x.step>=WB_STEPS.length-1){delete wb.items[x.key];wb.graduated=(wb.graduated||0)+1;}else{x.step++;x.due=wbAddDays(WB_STEPS[x.step]);}}
+else{x.step=0;x.due=wbAddDays(1);}
+wbSave();}
+userStats.wbReviews=(userStats.wbReviews||0)+1;recordStudyDay();saveUserStats(userStats);
+wbIdx++;wbShown=false;wbRender();wbRefresh();
+}
+function wbShowList(){
+const items=Object.values(wb.items).sort((a,b)=>a.due<b.due?-1:1);
+const body=document.getElementById('wb-modal-body');
+body.innerHTML=`<h3 style="color:#9a3412;margin-bottom:8px">📒 自分の単語帳</h3>`+(items.length?`<div style="max-height:50vh;overflow:auto;text-align:left">${items.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:0.84rem"><span><b>${bjEsc(x.jp)}</b><br><span style="font-size:0.72rem;color:#94a3b8">次の復習：${bjJpDate(x.due)}</span></span><button type="button" onclick="wbRemove('${x.key}')" style="background:none;border:1px solid #e2e8f0;border-radius:6px;padding:3px 8px;font-size:0.72rem;color:#64748b;cursor:pointer">外す</button></div>`).join('')}</div>`
+:'<p style="font-size:0.84rem;color:#64748b">まだ入っていません。課の語彙・表現の「📒 単語帳へ」で入れられます。</p>')+`<p style="font-size:0.72rem;color:#94a3b8;margin-top:8px">入れた次の日に1回目の復習。「覚えた」なら3日後・7日後・14日後とまた出てきて、4回続けて覚えたら単語帳から消えます。</p>`;
+document.getElementById('wbModal').classList.add('show');
+}
+function wbRemove(key){delete wb.items[key];wbSave();wbRefresh();wbShowList();}
+function wbClose(){document.getElementById('wbModal').classList.remove('show');}
+bjOnReady(()=>{setTimeout(()=>{wbRefresh();const d=wbDue().length;if(d){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#c2410c;color:white;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:9998;font-size:0.9rem;display:flex;gap:10px;align-items:center';t.innerHTML=`📒 今日の復習が ${d}個あります <button type="button" style="background:white;color:#c2410c;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer">復習する</button>`;t.querySelector('button').onclick=()=>{t.remove();wbStartReview();};document.body.appendChild(t);setTimeout(()=>t.remove(),12000);}},300);});
 
 // ══ UNLOCK SYSTEM（980円の購入者向け）══
 // 支払い完了画面のリンク（?unlock=コード）か、解錠コードの入力で、このブラウザの鍵つきの課を開く。
@@ -2677,6 +2765,7 @@ renderDialogue(l,data);
 renderPractice('l1');
 initLevelCheck();
 updateCommunityUI();
+if(typeof wbRefresh==='function')wbRefresh();
 });
 </script>
 </body>
