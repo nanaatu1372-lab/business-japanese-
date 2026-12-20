@@ -2008,6 +2008,7 @@ function startFree(ev){try{ev.preventDefault();}catch(e){}
 
 // ══ 修了証・学習の記録 ══
 const BJ_LESSONS = [['l1','第1課 会議の準備'],['l2','第2課 意見を言う'],['l3','第3課 賛成・反対'],['l4','第4課 ビジネスメール基礎'],['l5','第5課 依頼メール'],['l6','第6課 お詫びメール']];
+const BJ_LESSONS_EN = {l1:'Lesson 1: Preparing for meetings',l2:'Lesson 2: Expressing opinions',l3:'Lesson 3: Agreeing and disagreeing',l4:'Lesson 4: Business email basics',l5:'Lesson 5: Request emails',l6:'Lesson 6: Apology emails'};
 function recordLessonDone(lesson,score,total){
 if(!userStats.lessonsCompleted) userStats.lessonsCompleted=[];
 if(!userStats.lessonsCompleted.includes(lesson)) userStats.lessonsCompleted.push(lesson);
@@ -2033,6 +2034,8 @@ saveUserStats(userStats);
 })();
 function bjEsc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function bjJpDate(ds){if(!ds)return '';const [y,m,d]=ds.split('-').map(Number);return `${y}年${m}月${d}日`;}
+function bjTimeTextEn(sec){const m=Math.round((sec||0)/60);if(m<60)return `about ${m} min`;return `about ${Math.floor(m/60)} h ${m%60} min`;}
+function bjEnDate(ds){if(!ds)return '';const [y,m,d]=ds.split('-').map(Number);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d+', '+y;}
 function bjTimeText(sec){const m=Math.round((sec||0)/60);if(m<60)return `約${m}分`;return `約${Math.floor(m/60)}時間${m%60}分`;}
 function bjLessonInfo(){
 return BJ_LESSONS.map(([l,title])=>{
@@ -2073,7 +2076,7 @@ if(!userStats.certNo){userStats.certNo='NM-BJ-'+userStats.certDate.replace(/-/g,
 saveUserStats(userStats);
 const today=localDateStr(new Date());
 const main=bjEsc(nameJp||nameEn), sub=nameJp&&nameEn?bjEsc(nameEn):'';
-const rows=S.info.map(x=>`<tr><td>${bjEsc(x.title)}</td><td>${x.words} / ${x.totalW}語</td><td>${x.best?x.best.score+' / '+x.best.total:'-'}問</td></tr>`).join('');
+const rows=S.info.map(x=>`<tr><td>${bjEsc(x.title)}<br><span class="e">${BJ_LESSONS_EN[x.l]}</span></td><td>${x.words} / ${x.totalW}語<br><span class="e">${x.words} / ${x.totalW} words</span></td><td>${x.best?x.best.score+' / '+x.best.total:'-'}問<br><span class="e">${x.best?x.best.score+' / '+x.best.total:'-'} correct</span></td></tr>`).join('');
 const html=`<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>修了証 - ${main}</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;background:#f1f5f9;padding:20px;color:#1e293b}
@@ -2082,18 +2085,18 @@ h1{text-align:center;font-size:2rem;letter-spacing:.4em;color:#0e7bb8;margin-bot
 .name{text-align:center;font-size:1.8rem;font-weight:700;border-bottom:2px solid #0e7bb8;padding-bottom:6px;margin:0 60px 4px}.name small{font-size:1rem}.sub{text-align:center;color:#64748b;font-size:.9rem;margin-bottom:4px}.org{text-align:center;color:#475569;font-size:.9rem;margin-bottom:14px}
 .text{text-align:center;line-height:1.9;font-size:.95rem;margin:16px 0}
 table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0 14px}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left}th{background:#f0f9ff;color:#0e7bb8}
-.rec{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.85rem;margin-bottom:16px}.rec b{color:#0e7bb8}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:.85rem;margin-bottom:16px}.rec b{color:#0e7bb8}.e{font-size:.72rem;color:#64748b;font-family:Arial,Helvetica,sans-serif}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;font-size:.85rem}.sign{text-align:right}.sign .n{font-size:1.1rem;font-weight:700;border-top:1px solid #0e7bb8;padding-top:4px;margin-top:6px}
 .note{margin-top:16px;font-size:.68rem;color:#64748b;line-height:1.6;border-top:1px dashed #cbd5e1;padding-top:8px}.no{font-size:.7rem;color:#94a3b8;margin-top:6px}
 .btn{text-align:center;margin:18px 0}.btn button{padding:12px 28px;background:#0891b2;color:white;border:none;border-radius:10px;font-size:1rem;cursor:pointer}
-@media print{body{background:white;padding:0}.btn{display:none}.cert{width:100%}@page{size:A4;margin:12mm}}
+@media print{body{background:white;padding:0}.btn{display:none}.cert{width:100%;padding:28px 36px}h1{font-size:1.7rem}.en{margin-bottom:14px}.text{margin:10px 0;font-size:.88rem;line-height:1.7}table{font-size:.76rem;margin:6px 0 10px}th,td{padding:3px 6px}.rec{font-size:.8rem;gap:4px 14px;margin-bottom:10px}.note{margin-top:10px}.foot{margin-top:10px}@page{size:A4;margin:8mm}}
 </style></head><body><div class="cert">
 <h1>修了証</h1><div class="en">CERTIFICATE OF COMPLETION</div>
 <div class="name">${main} <small>様</small></div>${sub?`<div class="sub">${sub}</div>`:''}${org?`<div class="org">${bjEsc(org)}</div>`:''}
-<div class="text">上記の方は、オンライン講座<br><b>「ビジネス会話 完全版 ― 会議とメールのビジネス日本語」</b><br>第1課から第6課までの学習を修了したことを証します。<br><span style="font-size:.78rem;color:#64748b">This is to certify that the above person has completed Lessons 1–6 of the online course "Business Conversation Complete Edition".</span></div>
-<table><tr><th>学習した課 / Lesson</th><th>覚えた語彙 / Words</th><th>練習クイズ（最高点）/ Quiz</th></tr>${rows}</table>
-<div class="rec"><div>学習期間：<b>${bjJpDate(S.first)} 〜 ${bjJpDate(today)}</b></div><div>学習した日数：<b>${S.days}日</b></div><div>学習時間（目安）：<b>${S.time}</b></div><div>覚えた語彙：<b>${S.words} / ${S.totalW}語</b></div><div>練習クイズ正解：<b>${S.qScore} / ${S.qTotal}問</b></div><div>単語帳の復習：<b>${S.wbReviews}回</b></div><div>会議・司会の練習：<b>${S.mtRuns}回</b></div></div>
-<div class="foot"><div>修了日：<b>${bjJpDate(userStats.certDate)}</b><br>発行日：${bjJpDate(today)}</div><div class="sign">講座「ビジネス会話 完全版」<div class="n">Nihongo Michi</div><div style="font-size:.75rem;color:#64748b">日本語講師 / Japanese Language Instructor</div></div></div>
+<div class="text">上記の方は、オンライン講座<br><b>「ビジネス会話 完全版 ― 会議とメールのビジネス日本語」</b><br>第1課から第6課までの学習を修了したことを証します。<br><span class="e" style="font-size:.8rem">This is to certify that the above person has completed Lessons 1–6 of the online course<br><b>"Business Conversation Complete Edition: Business Japanese for Meetings and Emails"</b> by Nihongo Michi.<br>The course covers vocabulary, polite expressions, model dialogues and practice for running meetings, giving opinions, and writing request and apology emails in Japanese, with translations in English, Chinese, Korean and Vietnamese.</span></div>
+<table><tr><th>学習した課<br><span class="e">Lesson</span></th><th>覚えた語彙<br><span class="e">Words learned</span></th><th>練習クイズ（最高点）<br><span class="e">Practice quiz (best score)</span></th></tr>${rows}</table>
+<div class="rec"><div>学習期間：<b>${bjJpDate(S.first)} 〜 ${bjJpDate(today)}</b><br><span class="e">Study period: ${bjEnDate(S.first)} – ${bjEnDate(today)}</span></div><div>学習した日数：<b>${S.days}日</b><br><span class="e">Days studied: ${S.days}</span></div><div>学習時間（目安）：<b>${S.time}</b><br><span class="e">Study time (estimate): ${bjTimeTextEn(userStats.studySeconds)}</span></div><div>覚えた語彙：<b>${S.words} / ${S.totalW}語</b><br><span class="e">Words learned: ${S.words} / ${S.totalW}</span></div><div>練習クイズ正解：<b>${S.qScore} / ${S.qTotal}問</b><br><span class="e">Quiz answers correct: ${S.qScore} / ${S.qTotal}</span></div><div>単語帳の復習：<b>${S.wbReviews}回</b><br><span class="e">Word book reviews: ${S.wbReviews}</span></div><div>会議・司会の練習：<b>${S.mtRuns}回</b><br><span class="e">Meeting role-play sessions: ${S.mtRuns}</span></div></div>
+<div class="foot"><div>修了日：<b>${bjJpDate(userStats.certDate)}</b> <span class="e">Completed: ${bjEnDate(userStats.certDate)}</span><br>発行日：${bjJpDate(today)} <span class="e">Issued: ${bjEnDate(today)}</span></div><div class="sign">講座「ビジネス会話 完全版」<br><span class="e">Business Conversation Complete Edition</span><div class="n">Nihongo Michi</div><div style="font-size:.75rem;color:#64748b">日本語講師 / Japanese Language Instructor</div></div></div>
 <div class="note">この修了証は、本講座で何をどれだけ学習したかを示すもので、公的な資格・検定ではありません。学習の記録は、学習者のブラウザに保存された記録から作成しています（学習時間はページを操作していた時間の目安）。受講料の支払いの証明には、Stripeから届く領収書（レシート）メールをご利用ください。<br>This certificate shows what and how much was studied in this course. It is not an official qualification. For proof of payment, please use the Stripe receipt email.</div>
 <div class="no">証明番号 / No.：${userStats.certNo}</div>
 </div><div class="btn"><button onclick="window.print()">🖨️ 印刷・PDFで保存 / Print</button></div></body></html>`;
