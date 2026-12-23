@@ -336,7 +336,7 @@ body.show-vi .lang-row.lang-en,body.show-vi .lang-row.lang-zh,body.show-vi .lang
 </div>
 <div id="unlock-box" style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:12px;padding:16px 18px;text-align:center">
 <div id="unlock-box-title" style="font-size:1rem;font-weight:700;color:#0369a1;margin-bottom:4px">🔓 購入済みの方へ / Already purchased?</div>
-<div id="unlock-box-text" style="font-size:0.8rem;color:#475569;line-height:1.7;margin-bottom:10px">支払い完了画面の「鍵つきの課を開く」リンクを押すか、そこに出た<b>解錠コード</b>を入れてください。<b>第2・3・5・6課・会議と司会の練習・修了証</b>が開きます。<br><span style="opacity:.8">Paid lessons 2, 3, 5 and 6 open with the unlock link or code shown after payment.</span></div>
+<div id="unlock-box-text" style="font-size:0.8rem;color:#475569;line-height:1.7;margin-bottom:10px">支払い完了画面の「鍵つきの課を開く」リンクを押すか、そこに出た<b>解錠コード</b>を入れてください。<b>第2・3・5・6課・会議と司会の練習・修了証</b>が開きます。本「会議とメールのビジネス日本語」をお持ちの方は、本の最後のページのコードを入れてください。<br><span style="opacity:.8">Paid lessons 2, 3, 5 and 6 open with the unlock link or code shown after payment. Book owners can enter the code on the last page of the book.</span></div>
 <div id="unlock-box-form"><div class="bj-unlock-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center"><input id="unlock-input1" type="text" autocomplete="off" autocapitalize="characters" placeholder="BJ980-●●●●●●" aria-label="解錠コード / Unlock code" style="padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.9rem;font-family:inherit;width:170px;max-width:100%" onkeydown="if(event.key==='Enter')submitUnlock('1')"><button type="button" onclick="submitUnlock('1')" style="background:#0369a1;color:white;border:none;border-radius:8px;padding:9px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">開く / Unlock</button></div><div id="unlock-msg1" role="status" style="font-size:0.76rem;color:#b91c1c;margin-top:6px;min-height:1em"></div></div>
 </div>
 </div>
@@ -2316,11 +2316,13 @@ bjOnReady(()=>{setTimeout(()=>{wbRefresh();const d=wbDue().length;if(d){const t=
 // 静的なページなので強い守りではない（コードを知っている人は誰でも開ける）。
 let isSubscribed = false;
 const BJ_UNLOCK_HASH = 'fbfe68efc2ed70d6c9e73c00d80e6e27c82fccc7de3d4ad1a6ff5fda6f29f03d';
+// 紙の本・Kindle版「会議とメールのビジネス日本語」の購入者用コード（本の最後のページに印刷）
+const BJ_BOOK_HASH = 'fb7c27516991bb700e287a08418128232d0079c7e7e1b717188247709f79fb6e';
 try { isSubscribed = localStorage.getItem('naomi_bj_unlocked') === '1'; } catch(e) {}
 function bjOnReady(fn){ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn);} else {fn();} }
 function normUnlock(s){ return String(s||'').normalize('NFKC').toUpperCase().replace(/[\s\-\u2010-\u2015\u2212\u30FC\uFF0D_]/g,''); }
 async function bjSha256(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); }
-async function checkUnlockCode(code){ const n = normUnlock(code); if(!n) return false; try { return (await bjSha256(n)) === BJ_UNLOCK_HASH; } catch(e) { return false; } }
+async function checkUnlockCode(code){ const n = normUnlock(code); if(!n) return false; try { const d = await bjSha256(n); return d === BJ_UNLOCK_HASH || d === BJ_BOOK_HASH; } catch(e) { return false; } }
 function saveUnlock(code){ try { localStorage.setItem('naomi_bj_unlocked','1'); if(code) localStorage.setItem('naomi_bj_code', normUnlock(code)); } catch(e) {} }
 const BJ_PDF_ENC = '1t+IT3m+IjDuSrjJ.NQrCGdobQyQtWbM5z4Bz+9cBNIW4+IygN2brBu41Aqq52L7iDyUtkdeSV0X3H49U4WLsptE0W105+CopNtA1snAZr51GHHz09jFbgrqHfRQtHikKfQY=';
 async function bjPdfLink(code){
@@ -2363,7 +2365,7 @@ saveUnlock(inp.value); applyUnlocked(); bjShowPdf(inp.value);
 inp.value = '';
 showUnlockedModal('');
 } else if(msg) {
-msg.textContent = 'コードがちがいます。支払い完了画面のコードをもう一度確かめてください。/ The code is not correct.';
+msg.textContent = 'コードがちがいます。支払い完了画面か、本の最後のページのコードをもう一度確かめてください。/ The code is not correct.';
 }
 }
 const BJ_PAID_LESSONS = [2,3,5,6,'roleplay','cert']; // 980円の購入で開く課と修了証
